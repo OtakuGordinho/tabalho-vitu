@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apresentação Victor - IA & Tecnologia</title>
+<style>
+:root{
+  --bg:#070617;
+  --card:#0f0830;
+  --accent:#6f4cff;
+  --accent2:#ff6fa3;
+  --text:#e9ecff;
+  --muted:#b9bee6;
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{
+  min-height:100vh;
+  background:linear-gradient(180deg,#09041a,var(--bg));
+  color:var(--text);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-start;
+  padding:24px;
+  overflow-x:hidden;
+}
+#intro{
+  position:fixed;top:0;left:0;width:100%;height:100%;
+  background: linear-gradient(135deg,#000,#1a0033,#330066);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;z-index:10;
+}
+#intro.hidden{display:none;}
+.rpg-logo{width:200px;height:200px;margin-bottom:20px;}
+.start-btn{
+  background: linear-gradient(90deg,#ffd700,#ff8c00);
+  color:#000;padding:20px 40px;border-radius:50px;font-size:20px;font-weight:700;border:none;cursor:pointer;
+}
+.start-btn:hover{transform:scale(1.05);transition:all 0.3s}
+#main-wrap{display:none;width:100%;}
+#main-wrap.visible{display:block;}
+.wrap{
+  width:100%;max-width:1200px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-radius:18px;padding:30px;box-shadow:0 12px 60px rgba(2,0,20,0.8);
+}
+header{display:flex;align-items:center;gap:20px;margin-bottom:30px}
+.logo{width:80px;height:80px;border-radius:12px;overflow:hidden;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center}
+.logo img{width:100%;height:100%;object-fit:cover;display:block}
+.title{font-size:32px;font-weight:800}
+.sub{font-size:18px;color:var(--muted)}
+main{display:grid;grid-template-columns:1fr;gap:50px;margin-top:18px}
+.card{background:var(--card);border-radius:18px;padding:36px;box-shadow:inset 0 1px 0 rgba(255,255,255,0.02);min-height:500px;position:relative;}
+h1{margin:0 0 20px;color:var(--accent);font-size:48px;}
+p,li{color:var(--muted);line-height:1.8;font-size:20px;}
+ul{padding-left:30px;}
+.reveal{opacity:0;transform:translateY(20px);transition:all 500ms cubic-bezier(.2,.9,.2,1);}
+.reveal.visible{opacity:1;transform:none;}
+.bubble{
+  position:fixed;right:20px;bottom:20px;
+  background:rgba(255,255,255,0.15);
+  padding:16px 24px;
+  border-radius:18px;
+  font-size:16px;
+  color:#ffd700;
+  border:1px solid rgba(255,255,255,0.2);
+  max-width:300px;
+  pointer-events:none;
+  z-index:1000;
+  box-shadow:0 0 20px rgba(255,255,255,0.3);
+  opacity:1;
+  transition:opacity 0.5s ease;
+}
+.controls{display:flex;gap:20px;margin-top:30px;justify-content:center;}
+.btn{
+  background:linear-gradient(90deg,var(--accent),var(--accent2));
+  border:none;color:white;padding:12px 24px;border-radius:16px;cursor:pointer;font-weight:700;font-size:18px;
+}
+#quizContainer{display:none;flex-direction:column;align-items:center;gap:20px;margin-top:30px;}
+#question{font-size:24px;font-weight:700;text-align:center;}
+#answers{display:flex;flex-direction:column;gap:10px;width:100%;max-width:600px;}
+#resultContainer{font-size:24px;font-weight:700;text-align:center;}
+</style>
+</head>
+<body>
+
+<div id="intro">
+  <div class="rpg-logo">
+    <svg width="200" height="200" viewBox="0 0 512 512">
+      <defs>
+        <radialGradient id="swordGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#ffd700"/>
+          <stop offset="100%" stop-color="#ff4500"/>
+        </radialGradient>
+      </defs>
+      <g fill="url(#swordGlow)" stroke="#fff" stroke-width="4">
+        <path d="M256 50 L240 200 L256 220 L272 200 Z"/>
+        <rect x="248" y="220" width="16" height="50"/>
+        <circle cx="256" cy="150" r="10" fill="#fff"/>
+      </g>
+    </svg>
+  </div>
+  <button class="start-btn" id="start-btn">Começar Apresentação</button>
+</div>
+
+<div id="main-wrap">
+  <div class="wrap">
+    <header>
+      <div class="logo"><img src="https://media.giphy.com/media/3oEjI6SIIHBdRxXI40/giphy.gif" alt="logo"/></div>
+      <div>
+        <div class="title">IA & Tecnologia — Victor</div>
+        <div class="sub">Informativo e divertido</div>
+      </div>
+    </header>
+
+    <main id="slideArea">
+      <div class="card slide reveal">
+        <h1>QUEM SOU EU? 🤔</h1>
+        <p><strong>Vocês me conhecem como Victor ou <strong>Irmão do Moisés kkk</strong></strong>, mas o que ninguém sabe é que...</p>
+        <br>
+        <p>🧑‍🎓 Tenho 22 anos e faço faculdade de ADS (sou garoto de programa 😎)</p>
+        <br>
+        <p>🌐 Mas na internet, algumas pessoas me conhecem por:</p>
+        <ul>
+          <li>Programar várias cidades de FiveM da Santa Group 🚗</li>
+          <li>Ser narrador de CS e Valorant da Série C profissional 🎙️</li>
+        </ul>
+        <br>
+        <p><strong>E MESMO ASSIM:</strong></p>
+        <ul>
+          <li>😴 Ninguém sabe que passei madrugadas inteiras tentando automatizar scripts que deram errado 😂</li>
+          <li>😭 Ninguém sabe que já chorei no banheiro porque uma linha de JS não funcionava</li>
+          <li>⏰ Ninguém sabe que já fiquei 6 horas seguidas configurando um servidor só pra testar NPCs</li>
+        </ul>
+        <br>
+        <p>🤔 Por alguns de vocês podem estar se perguntando: "ué, mas já programou jogo, já fez sla o quê, por que tu tá em Sonora ainda?"</p>
+        <br>
+        <p>👨‍💻 Rapaziada, por mais que eu fiz esses serviços, eu estava de freelancer como programador — que pra gente é normal pra fazer network, tlg</p>
+        <p>🎤 E na narração foi porque não tava sustentando kkk</p>
+        <br>
+        <p>💪 E olha, mesmo com tudo isso, hoje estou aqui pra faculdade, fazendo essa apresentação épica — porque sim, sou foda e faço as coisas acontecerem! 🚀</p>
+      </div>
+      <div class="card slide reveal">
+        <h1>O que é IA?</h1>
+        <p>Inteligência Artificial é uma tecnologia que aprende padrões e ajuda em várias tarefas do dia a dia, como recomendar músicas, criar conteúdos digitais, automatizar processos e até conversar com você. Às vezes inventa umas coisas doidas 😆.</p>
+      </div>
+      <div class="card slide reveal">
+        <h1>Aplicações da IA</h1>
+        <ul>
+          <li>Recomendações de músicas e vídeos (Spotify, YouTube)</li>
+          <li>Assistentes virtuais (Siri, Alexa, ChatGPT)</li>
+          <li>Reconhecimento de imagens e voz</li>
+          <li>Automação em empresas e startups</li>
+          <li>Criação de conteúdo digital e storytelling</li>
+        </ul>
+      </div>
+      <div class="card slide reveal">
+        <h1>Empregos em tecnologia</h1>
+        <ul>
+          <li>Desenvolvedor de software e apps</li>
+          <li>Data Scientist / Analista de dados</li>
+          <li>Engenheiro de IA / Machine Learning</li>
+          <li>Game Developer / Programador de servidores</li>
+          <li>UX/UI Designer e Designer de produtos digitais</li>
+          <li>Cybersecurity / Segurança da informação</li>
+          <li>Marketing digital e automação de processos</li>
+        </ul>
+      </div>
+      <div class="card slide reveal">
+        <h1>Importância da tecnologia para jovens</h1>
+        <p>A tecnologia desenvolve raciocínio lógico, criatividade, resolução de problemas e conecta jovens a oportunidades. Levar tecnologia para escolas ajuda o aprendizado e incentiva a curiosidade e inovação.</p>
+      </div>
+      <div class="card slide reveal">
+        <h1>Mensagem final</h1>
+        <p>Espero que essa apresentação mostre como a tecnologia é incrível e pode transformar aprendizado e carreiras! Continuem explorando, aprendendo e criando. Até mais, pessoal! 💻✨</p>
+      </div>
+    </main>
+
+    <div class="controls">
+      <button class="btn" id="prevBtn">Anterior</button>
+      <button class="btn" id="nextBtn">Próximo</button>
+    </div>
+
+    <div id="quizContainer">
+      <h1>Quiz Interativo 🚀</h1>
+      <div id="question"></div>
+      <div id="answers"></div>
+      <div id="resultContainer"></div>
+    </div>
+  </div>
+</div>
+
+<div id="bubbleContainer"></div>
+
+<script>
+document.addEventListener("DOMContentLoaded",()=>{
+  const intro=document.getElementById('intro');
+  const mainWrap=document.getElementById('main-wrap');
+  const startBtn=document.getElementById('start-btn');
+  const slides=Array.from(document.querySelectorAll('.slide'));
+  const bubbleContainer=document.getElementById('bubbleContainer');
+  const quizContainer=document.getElementById('quizContainer');
+  const prevBtn=document.getElementById('prevBtn');
+  const nextBtn=document.getElementById('nextBtn');
+  let currentIndex=0;
+
+  const bubblesTexts=[
+    "droga acabou meu café ☕",
+    "ai meus dedos doem 😭",
+    "por que eu to fazendo isso as 3:99 da madrugada pqp",
+    "se eles nao gostarem vou chorar no banheiro 😭",
+    "por favor que fique bom nao aguento mais aaaaa",
+    "sera que o moises vai fazer um rango pa nois?",
+    "achou essa piada engraçada? não foi uma boa 😅",
+    "quem programou isso tá morto agora 💀",
+    "isso aqui virou código infinito 😵‍💫",
+    "vou dormir amanhã? nunca se sabe 😴",
+    "essa linha de js vai me assombrar 🤯"
+  ];
+
+  function createBubbleForSlide(index){
+    console.log('Criando bubble para slide', index); // Debug
+    bubbleContainer.innerHTML=''; // Remove qualquer bubble anterior
+    const text=bubblesTexts[index % bubblesTexts.length];
+    const bubble=document.createElement('div');
+    bubble.classList.add('bubble');
+    bubble.textContent=text;
+    bubbleContainer.appendChild(bubble);
+    // Aparece imediatamente, desaparece após 5 segundos
+    setTimeout(()=>{bubble.style.opacity='0'; setTimeout(()=>{bubble.remove();},500);},5000);
+  }
+
+  function showSlide(index){
+    if(index<0) index=0;
+    if(index>=slides.length){ showQuiz(); return; }
+    currentIndex=index;
+    slides.forEach((slide,i)=>{
+      if(i===index){
+        slide.style.display='block';
+        slide.classList.add('visible'); // Adiciona visible para opacidade 1
+      } else {
+        slide.style.display='none';
+        slide.classList.remove('visible');
+      }
+    });
+    createBubbleForSlide(index);
+  }
+
+  startBtn.addEventListener('click',()=>{
+    intro.classList.add('hidden');
+    mainWrap.classList.add('visible');
+    showSlide(0);
+  });
+
+  prevBtn.addEventListener('click',()=>showSlide(currentIndex-1));
+  nextBtn.addEventListener('click',()=>showSlide(currentIndex+1));
+
+  // Quiz com respostas corretas variadas (não sempre a primeira)
+  const quizData=[
+    {q:"Segundo a apresentação, o que a IA faz no dia a dia para ajudar as pessoas?",a:["Recomenda músicas e vídeos no Spotify e YouTube","Cria magia e feitiços","Lava roupas automaticamente","Faz café todas as manhãs"],correct:0}, // A
+    {q:"Qual é um exemplo de assistente virtual mencionado nos slides?",a:["Um robô de cozinha","Siri, Alexa ou ChatGPT","Um app de corrida","Um jogo de computador"],correct:1}, // B
+    {q:"De acordo com o texto, como a tecnologia ajuda jovens no aprendizado?",a:["Faz eles dormirem mais","Desenvolve raciocínio lógico e criatividade","Ensina só matemática","Não ajuda em nada"],correct:1}, // B
+    {q:"Qual emprego em tecnologia envolve programar servidores de jogos como FiveM?",a:["Médico de jogos","Atleta profissional","Game Developer / Programador de servidores","Cantor de rock"],correct:2}, // C
+    {q:"O que a IA pode fazer além de recomendar músicas?",a:["Cozinhar comida","Reconhecer imagens e voz","Dirigir carros sem motorista","Pintar paredes"],correct:1}, // B
+    {q:"Por que levar tecnologia para escolas é importante, segundo os slides?",a:["Faz alunos dormirem em aula","Ensina só esportes","Ajuda o aprendizado e incentiva curiosidade","Não é importante"],correct:2} // C
+  ];
+
+  const questionEl=document.getElementById('question');
+  const answersEl=document.getElementById('answers');
+  const resultEl=document.getElementById('resultContainer');
+  let currentQ=0,score=0;
+
+  function showQuiz(){
+    slides.forEach(s=>s.style.display='none');
+    bubbleContainer.innerHTML='';
+    quizContainer.style.display='flex';
+    questionEl.textContent=quizData[currentQ].q;
+    answersEl.innerHTML='';
+    quizData[currentQ].a.forEach((ans,i)=>{
+      const btn=document.createElement('button');
+      btn.textContent=ans;
+      btn.className="btn";
+      btn.onclick=()=>{
+        if(i===quizData[currentQ].correct) score++;
+        currentQ++;
+        if(currentQ<quizData.length) showQuestion();
+        else showResult();
+      };
+      answersEl.appendChild(btn);
+    });
+  }
+
+  function showQuestion(){
+    questionEl.textContent=quizData[currentQ].q;
+    answersEl.innerHTML='';
+    quizData[currentQ].a.forEach((ans,i)=>{
+      const btn=document.createElement('button');
+      btn.textContent=ans;
+      btn.className="btn";
+      btn.onclick=()=>{
+        if(i===quizData[currentQ].correct) score++;
+        currentQ++;
+        if(currentQ<quizData.length) showQuestion();
+        else showResult();
+      };
+      answersEl.appendChild(btn);
+    });
+  }
+
+  function showResult(){
+    quizContainer.innerHTML="<h1>Quiz finalizado!</h1><p>Você acertou "+score+" de "+quizData.length+"</p>";
+  }
+});
+</script>
+
+</body>
+</html>
